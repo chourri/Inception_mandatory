@@ -1,0 +1,9 @@
+FROM debian:bullseye
+
+RUN apt-get update  && apt-get install -y curl php php7.4-fpm php-mysql mariadb-client && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+COPY tools/wp_conf.sh /
+
+RUN chmod +x wp_conf.sh
+
+ENTRYPOINT [ "./wp_conf.sh" ]
